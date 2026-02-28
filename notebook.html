@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notebook</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,400&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="notebook.css">
+</head>
+
+<!-- ══════════ SIDEBAR ══════════ -->
+<nav id="sb">
+  <div class="sb-logo">
+    <div class="sb-mark">✒️</div>
+    <div class="sb-info">
+      <div class="sb-txt">Notebook</div>
+      <div class="sb-sub">Beautiful notebooks</div>
+    </div>
+  </div>
+
+  <div class="sb-sec"><div class="sb-lbl">Navigation</div></div>
+  <div style="padding:0 12px 4px">
+    <div class="si on" id="si-home" onclick="nav('home',this)">
+      <span class="si-ico">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </span>
+      <span class="si-lbl">Home</span>
+    </div>
+    <div class="si" id="si-search" onclick="nav('search',this)">
+      <span class="si-ico">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </span>
+      <span class="si-lbl">Search</span>
+    </div>
+    <div class="si" onclick="showStar()">
+      <span class="si-ico">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      </span>
+      <span class="si-lbl">Starred</span>
+    </div>
+    <div class="si" onclick="showTrash()">
+      <span class="si-ico">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+      </span>
+      <span class="si-lbl">Trash</span>
+    </div>
+  </div>
+
+  <div class="sb-sec" style="margin-top:6px"><div class="sb-lbl">My Notebooks</div></div>
+  <div class="sb-nbs" id="sb-nbs"></div>
+
+  <button class="sb-addnb" onclick="openNbModal()">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+    <span>New Notebook</span>
+  </button>
+
+  <div class="sb-foot">
+    <!-- Beautiful Day/Night Toggle -->
+    <div class="dn-toggle" onclick="toggleTheme()">
+      <div class="dn-pill-wrap">
+        <div class="dn-pill"></div>
+        <div class="dn-thumb">
+          <!-- Sun SVG -->
+          <svg class="dn-sun" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round">
+            <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+          <!-- Moon SVG -->
+          <svg class="dn-moon" viewBox="0 0 24 24" fill="#a78bfa" stroke="#a78bfa" stroke-width="1">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </div>
+      </div>
+      <div class="dn-lbl">
+        <div class="dn-mode-txt" id="dn-txt">Day Mode</div>
+      </div>
+    </div>
+    <div class="si" onclick="toggleSb()">
+      <span class="si-ico">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </span>
+      <span class="si-lbl">Collapse</span>
+    </div>
+  </div>
+</nav>
+
+<!-- ══════════ MAIN ══════════ -->
+<div id="main">
+
+  <!-- Topbar with breadcrumb + back arrow -->
+  <div id="topbar">
+    <button class="tb-back" id="back-btn" onclick="goBack()" title="Go back" data-hidden>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <button class="tb-btn" id="mob-btn" style="display:none" onclick="mobSb()">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+
+    <!-- Breadcrumb -->
+    <div class="tb-crumb" id="crumb">
+      <span class="crumb-seg active">Home</span>
+    </div>
+
+    <div style="display:flex;gap:6px">
+      <button class="tb-btn" id="pp-btn" style="display:none" onclick="togglePP()" title="Page Style">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="13.5" cy="6.5" r="1.5"/><circle cx="7.5" cy="14.5" r="1.5"/><circle cx="17.5" cy="14.5" r="1.5"/><path d="M13.5 8A5 5 0 0 1 18 13a5 5 0 0 1-10 0 5 5 0 0 1 4.5-5"/></svg>
+      </button>
+      <button class="tb-btn" id="exp-btn" style="display:none" onclick="openExport()" title="Export">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="content">
+
+    <!-- ── HOME ── -->
+    <div class="view on" id="v-home">
+      <div class="h-greet">Good <span id="g-t">morning</span> 👋</div>
+      <div class="h-date" id="g-d"></div>
+      <div class="h-sec">My Notebooks</div>
+      <div class="nb-grid" id="nb-grid"></div>
+      <div class="h-sec">Recent Pages</div>
+      <div class="rec-list" id="rec-list"></div>
+    </div>
+
+    <!-- ── NOTEBOOK ── -->
+    <div class="view" id="v-nb">
+      <div class="nbv-hdr">
+        <div class="nbv-top">
+          <div class="nbv-em" id="nbv-em"><div class="nbv-em-inner"></div></div>
+          <div>
+            <div class="nbv-title" id="nbv-t">Notebook</div>
+            <div class="nbv-sub" id="nbv-s">0 pages</div>
+          </div>
+          <div style="margin-left:auto;display:flex;align-items:center;gap:8px">
+            <div class="view-toggle">
+              <button class="vt-btn on" id="vt-list" onclick="setPageView('list')" title="List view">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+              </button>
+              <button class="vt-btn" id="vt-grid" onclick="setPageView('grid')" title="Grid view">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+              </button>
+            </div>
+            <button class="tb-btn" onclick="openEditNbModal()" title="Edit notebook">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+            </button>
+            <button class="tb-btn" onclick="delNb()" title="Delete notebook">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="sec-row" id="sec-tabs"></div>
+      </div>
+      <div class="pgs-scroll" id="pgs-scroll">
+        <div id="pg-list-inner"></div>
+        <div style="padding:0 28px 28px"><button class="btn-addpg" onclick="createPg()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          New Page
+        </button></div>
+      </div>
+    </div>
+
+    <!-- ── EDITOR ── -->
+    <div class="view" id="v-ed">
+      <div class="ed-tb-out">
+        <div class="ed-row1">
+          <div class="mode-pills">
+            <button class="mpill on" id="mp-type" onclick="setMode('type')">✏️ Type</button>
+            <button class="mpill" id="mp-draw" onclick="setMode('draw')">🖊 Draw</button>
+            <button class="mpill" id="mp-mixed" onclick="setMode('mixed')">⊞ Mixed</button>
+          </div>
+          <div class="tb-sp"></div>
+          <button class="tb-sm" onclick="exec('undo')">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>
+            Undo
+          </button>
+          <button class="tb-sm" onclick="exec('redo')">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="15 14 20 9 15 4"/><path d="M4 20v-7a4 4 0 0 1 4-4h12"/></svg>
+            Redo
+          </button>
+          <button class="tb-sm" id="title-toggle-btn" onclick="toggleTitle()" title="Toggle page title">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg>
+            Title
+          </button>
+          <button class="tb-sm" onclick="createPg()" title="New page">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="11" x2="12" y2="17"/><line x1="9" y1="14" x2="15" y2="14"/></svg>
+            New Page
+          </button>
+          <button class="tb-sm" onclick="savePg()">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+            Save
+          </button>
+        </div>
+        <div class="ed-row2" id="type-tb">
+          <select class="tbsel" onchange="fmtBlk(this.value)">
+            <option value="p">Paragraph</option>
+            <option value="h1">Heading 1</option>
+            <option value="h2">Heading 2</option>
+            <option value="h3">Heading 3</option>
+            <option value="blockquote">Quote</option>
+            <option value="pre">Code</option>
+          </select>
+          <select class="tbsel" onchange="chFont(this.value)">
+            <option value="'Crimson Pro',serif">Crimson (Serif)</option>
+            <option value="'Nunito',sans-serif">Nunito (Sans)</option>
+            <option value="'Fira Code',monospace">Fira Code (Mono)</option>
+            <option value="Georgia,serif">Georgia</option>
+          </select>
+          <select class="tbsel" onchange="chSz(this.value)">
+            <option value="12px">12</option><option value="13px">13</option>
+            <option value="14px" selected>14</option><option value="15px">15</option>
+            <option value="16px">16</option><option value="18px">18</option>
+            <option value="20px">20</option><option value="24px">24</option>
+            <option value="28px">28</option><option value="32px">32</option>
+          </select>
+          <div class="tbsep"></div>
+          <div class="tbg">
+            <button class="tb2" onclick="exec('bold')"><b>B</b></button>
+            <button class="tb2" onclick="exec('italic')"><i>I</i></button>
+            <button class="tb2" onclick="exec('underline')"><u>U</u></button>
+            <button class="tb2" onclick="exec('strikeThrough')"><s>S</s></button>
+          </div>
+          <div class="tbsep"></div>
+          <input type="color" class="tb-clr" value="#2a2724" oninput="exec('foreColor',this.value)" title="Text color">
+          <input type="color" class="tb-clr" value="#fde68a" oninput="exec('hiliteColor',this.value)" title="Highlight">
+          <div class="tbsep"></div>
+          <div class="tbg">
+            <button class="tb2" onclick="exec('justifyLeft')">⬅</button>
+            <button class="tb2" onclick="exec('justifyCenter')">⬛</button>
+            <button class="tb2" onclick="exec('justifyRight')">➡</button>
+          </div>
+          <div class="tbsep"></div>
+          <div class="tbg">
+            <button class="tb2" onclick="exec('insertUnorderedList')">• List</button>
+            <button class="tb2" onclick="exec('insertOrderedList')">1. List</button>
+            <button class="tb2" onclick="inChk()">☑ Check</button>
+          </div>
+          <div class="tbsep"></div>
+          <div class="tbg">
+            <button class="tb2" onclick="openTblModal()">⊞ Table</button>
+            <button class="tb2" onclick="inCall('info')">💡 Note</button>
+            <button class="tb2" onclick="inCall('tip')">✅ Tip</button>
+            <button class="tb2" onclick="inCall('warn')">⚠️ Warn</button>
+            <button class="tb2" onclick="inImg()">🖼 Image</button>
+            <button class="tb2" onclick="exec('insertHorizontalRule')">─</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pen toolbar -->
+      <div class="pen-tb" id="pen-tb">
+        <button class="ppill on" id="pt-pen" onclick="setPen('pen')">🖊 Pen</button>
+        <button class="ppill" id="pt-pencil" onclick="setPen('pencil')">✏️ Pencil</button>
+        <button class="ppill" id="pt-marker" onclick="setPen('marker')">🖌 Marker</button>
+        <button class="ppill" id="pt-hi" onclick="setPen('hi')">🟡 Highlighter</button>
+        <button class="ppill" id="pt-eraser" onclick="setPen('eraser')">🧹 Eraser</button>
+        <div class="tbsep"></div>
+        <span style="font-size:11px;color:var(--t3);font-weight:700;letter-spacing:.5px">SHAPES</span>
+        <button class="ppill" id="pt-line" onclick="setShape('line')" title="Straight line">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="3" y1="21" x2="21" y2="3"/></svg> Line
+        </button>
+        <button class="ppill" id="pt-arrow" onclick="setShape('arrow')" title="Arrow">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg> Arrow
+        </button>
+        <button class="ppill" id="pt-rect" onclick="setShape('rect')" title="Rectangle">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/></svg> Rect
+        </button>
+        <button class="ppill" id="pt-circle" onclick="setShape('circle')" title="Circle">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="9"/></svg> Circle
+        </button>
+        <div class="tbsep"></div>
+        <span style="font-size:12px;color:var(--t3);font-weight:500">Size</span>
+        <input type="range" class="p-rng" id="p-sz" min="1" max="22" value="3" oninput="ps=+this.value;document.getElementById('p-szl').textContent=this.value+'px'">
+        <span style="font-size:12px;color:var(--t3)" id="p-szl">3px</span>
+        <input type="color" class="tb-clr" id="p-col" value="#2a2724" oninput="pc=this.value">
+        <input type="range" class="p-rng" id="p-op" min="10" max="100" value="100" oninput="po=this.value/100" style="width:70px">
+        <span style="font-size:12px;color:var(--t3)">Opacity</span>
+        <div class="tbsep"></div>
+        <button class="ppill" onclick="undoDraw()">↩ Undo</button>
+        <button class="ppill" onclick="clrDraw()">🗑 Clear</button>
+      </div>
+
+      <div class="ed-body">
+        <div class="pg-wrap">
+          <div class="tags-row" id="tags-row">
+            <div id="tags-d" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"></div>
+            <input class="tag-ghost" id="tag-in" placeholder="＋ add tag" onkeydown="tagKey(event)">
+          </div>
+          <div class="paper" id="the-paper">
+            <div class="spiral" id="spiral"></div>
+            <div class="p-inner">
+              <div id="pg-ti-wrap">
+                <input class="pg-ti" id="pg-ti" placeholder="Page title…" oninput="autoSave()" onkeydown="tiKey(event)">
+              </div>
+              <div class="p-editor" id="pg-ed" contenteditable="true" oninput="autoSave()" onkeydown="edKey(event)"></div>
+            </div>
+            <canvas id="cv-draw"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SEARCH ── -->
+    <div class="view" id="v-search">
+      <div class="srch-wrap">
+        <span class="srch-ico">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </span>
+        <input class="srch-in" id="srch-in" placeholder="Search pages, notebooks, tags…" oninput="doSearch(this.value)">
+      </div>
+      <div id="srch-res"></div>
+    </div>
+
+  </div><!-- end #content -->
+</div><!-- end #main -->
+
+<!-- Paper panel -->
+<div class="pp-panel" id="pp-panel">
+  <div class="pp-hdr">
+    <span class="pp-title">✨ Page Style</span>
+    <button class="pp-close" onclick="togglePP()">✕</button>
+  </div>
+  <div class="pp-body">
+    <div class="pp-sec">Paper Color</div>
+    <div id="pp-cols"></div>
+    <div class="pp-sec">Ruled Style</div>
+    <div id="pp-rules"></div>
+    <div class="pp-sec">Custom Background</div>
+    <input type="color" class="pp-cc" value="#fffef9" oninput="setCustBg(this.value)">
+  </div>
+</div>
+
+<!-- Modal: Notebook -->
+<div class="mbg" id="m-nb">
+  <div class="mbox mbox-lg">
+    <div class="m-title" id="m-nb-t">New Notebook</div>
+    <label class="m-lbl">Name</label>
+    <input class="m-in" id="m-nb-n" placeholder="My Notebook…" onkeydown="if(event.key==='Enter')saveNb()">
+    <label class="m-lbl">Icon</label>
+    <div class="em-grid" id="em-grid"></div>
+    <label class="m-lbl">Cover</label>
+    <div class="cover-tabs">
+      <button class="ctab on" id="ct-color" onclick="switchCTab('color')">🎨 Colors</button>
+      <button class="ctab" id="ct-art" onclick="switchCTab('art')">🖼 Cover Art</button>
+      <button class="ctab" id="ct-upload" onclick="switchCTab('upload')">📷 Photo</button>
+    </div>
+    <div class="cpanel on" id="cp-color">
+      <div class="sw-row" id="sw-row"></div>
+    </div>
+    <div class="cpanel" id="cp-art">
+      <div class="cover-art-grid" id="cover-art-grid"></div>
+    </div>
+    <div class="cpanel" id="cp-upload">
+      <div class="upload-zone" onclick="document.getElementById('nb-img-in').click()">
+        <input type="file" id="nb-img-in" accept="image/*" style="display:none" onchange="onCoverImgUpload(event)">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="margin:0 auto 8px;display:block;opacity:.4" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        Click to upload cover photo
+        <img id="cover-upload-prev" class="upload-prev">
+      </div>
+    </div>
+    <div class="m-acts" style="margin-top:18px">
+      <button class="btn btn-g" onclick="closeM('m-nb')">Cancel</button>
+      <button class="btn btn-p" onclick="saveNb()">Save Notebook</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Table -->
+<div class="mbg" id="m-tbl">
+  <div class="mbox" style="width:360px">
+    <div class="m-title">Insert Table</div>
+    <div class="tbl-picker-wrap">
+      <div class="tbl-picker-label" id="tbl-lbl">1 × 1</div>
+      <div class="tbl-hover-grid" id="tbl-hover-grid"></div>
+    </div>
+    <div class="tbl-opts">
+      <div class="tbl-grp"><label>Columns</label><input type="number" id="tc-cols" value="3" min="1" max="20" oninput="syncTblGrid()"></div>
+      <div class="tbl-grp"><label>Rows</label><input type="number" id="tc-rows" value="3" min="1" max="50" oninput="syncTblGrid()"></div>
+      <div class="tbl-grp"><label>Cell Width</label>
+        <select id="tc-cw"><option value="auto">Auto</option><option value="70px">Narrow</option><option value="110px">Medium</option><option value="160px">Wide</option></select>
+      </div>
+    </div>
+    <div class="tbl-opts2">
+      <div class="tbl-grp"><label>Header row</label>
+        <select id="tc-hdr"><option value="1">Yes</option><option value="0">No</option></select>
+      </div>
+      <div class="tbl-grp"><label>Borders</label>
+        <select id="tc-brd"><option value="solid">Solid</option><option value="dashed">Dashed</option><option value="none">None</option></select>
+      </div>
+    </div>
+    <div class="m-acts" style="margin-top:14px">
+      <button class="btn btn-g" onclick="closeM('m-tbl')">Cancel</button>
+      <button class="btn btn-p" onclick="doInsTbl()">Insert</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Export -->
+<div class="mbg" id="m-exp">
+  <div class="mbox">
+    <div class="m-title">Export Page</div>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:20px">
+      <button class="btn btn-g" onclick="doExp('md')" style="text-align:left;padding:13px 16px">📄 Markdown (.md)</button>
+      <button class="btn btn-g" onclick="doExp('txt')" style="text-align:left;padding:13px 16px">📝 Plain Text (.txt)</button>
+      <button class="btn btn-g" onclick="doExp('html')" style="text-align:left;padding:13px 16px">🌐 HTML (.html)</button>
+      <button class="btn btn-g" onclick="doExp('print')" style="text-align:left;padding:13px 16px">🖨️ Print / Save PDF</button>
+    </div>
+    <div class="m-acts"><button class="btn btn-g" onclick="closeM('m-exp')">Close</button></div>
+  </div>
+</div>
+
+<!-- Context menu -->
+<div class="ctx" id="ctx">
+  <div class="ctx-i" onclick="ctxDo('open')">📄 Open</div>
+  <div class="ctx-i" onclick="ctxDo('rename')">✏️ Rename</div>
+  <div class="ctx-i" onclick="ctxDo('star')">⭐ Star / Unstar</div>
+  <div class="ctx-sep"></div>
+  <div class="ctx-i d" onclick="ctxDo('delete')">🗑️ Delete</div>
+</div>
+<div id="toasts"></div>
+<script src="notebook.js"></script>
+</html>
